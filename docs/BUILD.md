@@ -128,9 +128,9 @@ display bus, unlike the 2.8" profile.
 pio run -e cyd-fast -t upload
 ```
 
-Always name the environment with `-e`. A bare `pio run` builds the
-default set (`cyd`, `cyd-ili9341`, `awok`), and a bare `pio run -t upload`
-would try to flash all three to your one board.
+Always name the environment with `-e` for anything but the Core2 — this
+repo's default build is the M5Stack Core2, so a bare `pio run` builds it
+and a bare `pio run -t upload` flashes it.
 
 The first build downloads the toolchain + libraries (~200 MB, takes
 a few minutes). Subsequent builds are quick.

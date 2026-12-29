@@ -1,18 +1,22 @@
 # SquachWatch-M5CORE2
 
-> Surveillance-device detector for the ESP32-2432S028R ("Cheap Yellow Display"), and a growing list of other ESP32 boards.
+> **This is SquachWatch for the M5Stack Core2** — the surveillance-device
+> detector from [SquachWatch-CYD](https://github.com/skizzophrenic/SquachWatch-CYD),
+> on M5Stack's ESP32 board: the power chip's rails, the 320×240 panel, the
+> touch, the speaker, the vibration motor, the battery and the microSD slot,
+> all on the one device. The Core2 is this repo's default build:
+> `pio run -t upload` builds and flashes it.
 
-> **A fork of [SquachWatch-CYD](https://github.com/skizzophrenic/SquachWatch-CYD)** that
-> brings the firmware to the **M5Stack Core2** — see the [Boards](#boards) table and
-> [docs/M5CORE2.md](docs/M5CORE2.md). Everything else tracks upstream.
-
-SquachWatch-CYD sniffs WiFi and Bluetooth for known wireless signatures
+SquachWatch sniffs WiFi and Bluetooth for known wireless signatures
 of Flock Safety cameras, Axon body cameras, recording glasses, card
 skimmers, AirTags, drones, proximity beacons and pentest hardware. On the
-2.8" CYD it listens on 2.4 GHz and runs standalone on the bare board — no
-PC, no extras, just plug it into USB. A few other boards hear more: the
-ESP32-C5 boards scan 5 GHz as well, the T-Watch S3 and the T-Deck Plus listen
-to LoRa, and some boards have GPS (see [Boards](#boards)).
+Core2 it listens on 2.4 GHz and runs standalone on the bare board — no
+PC, no extras, just plug it into USB. This repo is the Core2's port:
+[docs/M5CORE2.md](docs/M5CORE2.md) is its board page (the bring-up history,
+the PSRAM trade), and the Core2 is the default build — `pio run -t upload`.
+The upstream project runs on a growing list of other ESP32 boards besides:
+the ESP32-C5 boards scan 5 GHz as well, the T-Watch S3 and the T-Deck Plus
+listen to LoRa, and some boards have GPS (see [Boards](#boards)).
 
 The UI is a vaporwave-themed take on the **SquachWare** aesthetic: matrix
 digital rain, Squachy the mascot, full-screen dramatic ALERT overlays, and
@@ -126,11 +130,10 @@ other Amazon or Google device, so it shows only in setup mode.
 
 ## Boards
 
-Not sure which to buy? The **2.8" CYD** (ESP32-2432S028R) is about $15 and
-is the board everything here is designed on: built-in 320×240 TFT,
-resistive touch, a microSD slot and an RGB light, and nothing else to add.
-No GPS, no extra modules; the board is the whole device. Every board below
-is on the [web flasher](https://squachwatch.com/). BETA means it runs the
+This repo's board is the **M5Stack Core2**, first row below and the default
+build. The rest of the table is the upstream family — most of those boards
+are on the [web flasher](https://squachwatch.com/); the Core2 builds from
+source here. BETA means it runs the
 whole firmware but has not passed the release check yet. A board loses
 BETA when all three are true: it has been on the flasher for at least two
 releases; someone has run the current release on the real board (it boots,
@@ -139,7 +142,8 @@ crash); and no open bug report is about that board alone. The longer
 answer is in [docs/FAQ.md](docs/FAQ.md).
 
 | Board | Flasher | Worth knowing |
-|---|---|---|
+|---|---|
+| M5Stack Core2 | BETA (the default build) | The first plain-ESP32 board here with its own power chip: every rail, the panel's reset, the backlight and the amp's enable belong to the AXP192 (or the v1.1's AXP2101), detected at boot. 320×240 landscape-native ILI9342C, FT6336 touch, microSD on the display's bus, speaker, vibration motor, battery readout — and Bluetooth firmware updates, which the 4 MB CYDs drop. [docs/M5CORE2.md](docs/M5CORE2.md) |---|
 | 2.8" CYD — ESP32-2432S028R | Yes | Ships with an ST7789 or an ILI9341 screen depending on the batch, and the flasher has both. A solid white screen means try the other one. Wire on a GPS module and build `cyd-gps` (or `cyd-ili9341-gps`) yourself for positions and wardriving: [docs/PINOUT.md](docs/PINOUT.md#gps-module-cyd-gps-builds) |
 | DIYmalls 2.8" — JC2432W328C (capacitive) | Yes | Uses the shared ST7789 `cyd` / `cyd-fast` firmware with runtime touchscreen detection. [Hardware guide](docs/DIYMALLS-28.md) |
 | 3.2" capacitive — ESP32-2432S032C | Yes | IPS screen, capacitive touch |
@@ -163,7 +167,6 @@ answer is in [docs/FAQ.md](docs/FAQ.md).
 | M5Stack Cardputer ADV | Yes | Driven from its keyboard, with hotkeys. Not the original Cardputer. SD card, the XL mod EXT screen, and a Grove GPS for **wardriving**. [docs/SMALL-BOARDS.md](docs/SMALL-BOARDS.md) |
 | LilyGo T-Watch S3 / S3 Plus | Yes | On your wrist, with a battery and a buzz. Listens to **LoRa**; the S3 Plus adds **GPS**. See [On the watch](#on-the-watch) |
 | M5Stack Tab5 | Yes | 5" 1280×720 tablet on an ESP32-P4, whose radio is a separate ESP32-C6. WiFi and Bluetooth detection both work. On its first boot it offers a one-time update for the radio chip (about 15 seconds; keep it plugged in). Reads a microSD card (the HD movie pack), and Alley Cat is built in. No sound or battery yet. [docs/TAB5.md](docs/TAB5.md) |
-| M5Stack Core2 | BETA (build it yourself) | The first plain-ESP32 board here with its own power chip: every rail, the panel's reset, the backlight and the amp's enable belong to the AXP192 (or the v1.1's AXP2101), detected at boot. 320×240 landscape-native ILI9342C, FT6336 touch, microSD on the display's bus, speaker, vibration motor, battery readout — and Bluetooth firmware updates, which the 4 MB CYDs drop. `pio run -e m5core2 -t upload`. [docs/M5CORE2.md](docs/M5CORE2.md) |
 | Elecrow CrowPanel Advanced 10.1" ESP32-P4 | Community, test list (?lab=1) | 1024×600 touchscreen on an ESP32-P4 with an ESP32-C6 radio: the Tab5's build in a bigger frame. WiFi and Bluetooth detection both work. Tested by ak-rex. `pio run -e crowpanel-p4`. [docs/CROWPANEL-P4.md](docs/CROWPANEL-P4.md) |
 | 2.4" CYD with an ST7789 — ESP32-2432S024R | Community, test list (?lab=1) | The RL Phantom's wiring with an ST7789 screen. Tested by IMXNOOBX |
 | Hosyond / LCDWiki 4.0" CYD — E32R40T | Community, test list (?lab=1) | 320×480 ST7796S, resistive touch, speaker. Tested by mjwgeek |
@@ -212,15 +215,15 @@ Three steps:
    git clone https://github.com/conradhyler/SquachWatch-M5CORE2
    cd SquachWatch-M5CORE2
    ```
-3. Build and flash:
+3. Build and flash — the Core2 is this repo's default build:
    ```sh
    pio run -t upload
    ```
-   For a board that is not the default three, name its build, e.g.
-   `pio run -e freenove-s3 -t upload`.
+   For any other board, name its build, e.g. `pio run -e cyd -t upload`.
 
-The first build pulls the TFT_eSPI, XPT2046, and NimBLE-Arduino
-libraries; after that it's incremental.
+The first build pulls the TFT_eSPI, NimBLE-Arduino and XPowersLib
+libraries (XPowersLib drives the Core2's power chip); after that it's
+incremental.
 
 A full beginner-friendly walkthrough is in [docs/BUILD.md](docs/BUILD.md).
 
@@ -1341,6 +1344,7 @@ SquachWatch-CYD/
 - Waveshare ESP32-C5-Touch-LCD-2.8 port: **bobsdinner-cell**.
 - Waveshare ESP32-C5-Touch-LCD-3.5 port and its LC76G GPS: **slickrick773**.
 - The E32R28T build with its battery reading: **phreakmonkey**.
+- M5Stack Core2 port: **conradhyler**.
 - Meshtastic channels with 32-byte keys: **rbales79**. The Meshtastic Turbo
   presets: **Bandicoot**.
 - The emulator building on macOS, and its incremental build: **aroth**.
@@ -1370,3 +1374,62 @@ Verified on real hardware. There is also a PC emulator in `sim/` that
 compiles the actual `src/` against shims, and a host test suite in `test/`
 (`make -C test`) covering the decoders, the signature tables and the
 emulator's own fidelity to the display library.
+
+## The Core2 port: technical notes
+
+Everything here is on the board's own page, [docs/M5CORE2.md](docs/M5CORE2.md),
+with the bring-up history (2026-12-28, all on hardware). The short version:
+
+- **Power**: every rail belongs to a power chip — the AXP192 on v1.0/v1.3
+  boards, the AXP2101 on the 2023+ v1.1, told apart at boot by the chip ID
+  register (`0x03`: `0x03` AXP192, `0x4A` AXP2101) and driven whichever
+  answered. The backlight is a PMIC register (DCDC3 / BLDO1), not a PWM
+  pin; the panel and touch come out of reset together from the chip; the
+  battery percentage and cable state come from it too. The motor's rail is
+  **forced off at boot** — the chip is battery-backed and keeps its
+  registers across resets and reflashes.
+- **Display**: ILI9342C, 320×240, **landscape-native** — the stock
+  TFT_eSPI rotation table is for portrait panels and turns this one 90°
+  with a mirror, so `madctlRotationBits()` carries M5Stack's own MADCTL
+  values for this board. BGR colour order. 40 MHz SPI, ~70 fps.
+- **Touch**: FT6336 on the shared bus (SDA 21 / SCL 22), reporting the
+  landscape screen's own pixels — 320×280, the extra 40 rows being the
+  three capacitive buttons under the glass. The compiled-in default fit
+  is a hand-built axis-swapped affine (`fromRanges()` cannot express a
+  swap), perfected by the five-target calibration.
+- **microSD**: shares the display's SPI bus, CS 4 — which is why the
+  status light is off on this board: GPIO4 is the card's chip select.
+- **Speaker**: NS4168 on I2S (BCLK 12, LRCK 0, DATA 2), the amp's enable
+  on the AXP192's GPIO2. No codec, and no PSRAM in this build, so sounds
+  are made on the fly by the tone-synthesis path rather than rendered
+  into the whole-sound PSRAM buffer the PSRAM boards use.
+- **Vibration**: a dumb ERM on a rail (AXP192 LDO3 / AXP2101 DLDO1), no
+  driver chip, so alert patterns are on/off millisecond lists walked from
+  the loop. A **BUZZ** row in Settings (OFF/HIGH/MED/LOW), the HUNT tick
+  felt as well as heard.
+- **PSRAM**: 8 MB fitted and deliberately off (`build_unflags`) — the
+  frame push stays fast and the link under the plain-ESP32 IRAM ceiling.
+  The trade is written up on the board page.
+- **Updates**: 16 MB flash in two 6 MB OTA slots — room for the Bluetooth
+  firmware updates the 4 MB CYDs drop.
+
+### Where the hardware support comes from
+
+None of the board knowledge here was invented; it is shared hardware
+work, pulled from where the board's own authors left it:
+
+- **[m5stack/M5Core2](https://github.com/m5stack/M5Core2)** — the AXP192
+  register recipe (`src/AXP192.cpp`: the rails, the backlight's DCDC3
+  voltages, the GPIO2 speaker enable), the v1.1's AXP2101 rail recipe
+  (`src/AXP2101.cpp`), the panel's own MADCTL rotation values
+  (`src/utility/ILI9341_Rotation.h`, its `M5STACK` branches), the proof
+  the FT6336 reports landscape pixels (`src/M5Touch.cpp`), and the
+  speaker's I2S pin map (`src/Speaker.h`).
+- **M5Unified** — the power-chip probe order (chip ID register `0x03`),
+  used verbatim.
+- **XPowersLib** — drives the v1.1's AXP2101 at runtime, same library the
+  T-Watch S3's port already ships here.
+- **This firmware's own Cardputer ADV** — the no-PSRAM tone-synthesis
+  sound path (`src/sound.cpp`), reused for a board whose PSRAM is off.
+- The port's structure follows the house patterns: the MeowKit's board
+  file, the FREENOVE_S3 env layout.
