@@ -45,8 +45,8 @@ pipx install platformio
 ## Get the code
 
 ```sh
-git clone https://github.com/skizzophrenic/SquachWatch-CYD
-cd SquachWatch-CYD
+git clone https://github.com/conradhyler/SquachWatch-M5CORE2
+cd SquachWatch-M5CORE2
 ```
 
 If you don't have `git`, you can also download a ZIP from GitHub
